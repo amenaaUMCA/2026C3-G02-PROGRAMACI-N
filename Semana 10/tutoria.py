@@ -18,6 +18,6 @@ print(estudiantes['nombre'])
 print("\nNotas:\n",estudiantes['nota'])
 print("Nota menor:", estudiantes['nota'].min())
 print("Nota mayor:", estudiantes['nota'].max())
-print("Promedio:", estudiantes['nota'].mean())
+print("Promedio:", estudiantes['nota'].value_counts)
 
 

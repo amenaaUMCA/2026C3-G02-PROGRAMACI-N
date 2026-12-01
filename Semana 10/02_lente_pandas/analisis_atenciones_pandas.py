@@ -4,7 +4,7 @@ import pandas as pd
 from pathlib import Path
 
 
-ARCHIVO_CSV = Path(__file__).with_name("atenciones.csv")
+ARCHIVO_CSV = Path(__file__).with_name("..\\atenciones.csv")
 
 
 def explorar_atenciones(atenciones):
