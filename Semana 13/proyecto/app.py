@@ -34,9 +34,12 @@ Compruebe: python verificar.py app
 """
 
 # Escriba TODO su código debajo de esta línea
+import matplotlib.pyplot as plt
 from datos import preparar_datos
 
 from analisis import (resumen, filtrar_periodo)
+
+from graficos import graficar_tendencias
 
 
 def main():
@@ -76,7 +79,8 @@ def main():
          elif opcion == "5":
             pass
          elif opcion == "6":
-            pass
+            graficar_tendencias(df)   
+            plt.show()
          elif opcion == "7":
             pass
          elif opcion == "0":
