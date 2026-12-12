@@ -50,4 +50,5 @@ def graficar_tendencias(df):
 if __name__ == "__main__":
     from datos import preparar_datos
     df = preparar_datos()
-    print("\nResumen:", graficar_tendencias(df))
+    graficar_tendencias(df)
+    plt.show()
