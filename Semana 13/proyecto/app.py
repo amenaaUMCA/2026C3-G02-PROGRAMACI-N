@@ -36,6 +36,8 @@ Compruebe: python verificar.py app
 # Escriba TODO su código debajo de esta línea
 from datos import preparar_datos
 
+from analisis import (resumen, filtrar_periodo)
+
 
 def main():
    df = preparar_datos()
@@ -56,9 +58,17 @@ def main():
          opcion = input("Ingrese una opción: ")
          
          if opcion == "1":
-            print(df.describe())
+            data = resumen(df,)
+            for indicador, valor in data.items():
+               print(f"Indicador {indicador}: {valor:,.0f}")   
          elif opcion == "2":
-            pass
+            try:
+               inicio = int(input("Ingrese el año inicial: "))
+               fin = int(input("Ingrese el año final: "))
+            except ValueError:
+               print("Por favor, ingrese un número válido para los años.")
+               continue
+            print(filtrar_periodo(df, inicio, fin))
          elif opcion == "3":
             pass
          elif opcion == "4":
