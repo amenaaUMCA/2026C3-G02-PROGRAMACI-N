@@ -15,4 +15,55 @@ Compruebe: python verificar.py g5
 """
 
 # Escriba TODO su código debajo de esta línea
+import pandas as pd
+import numpy as np
 
+from pathlib import Path
+
+
+def cargadatos(archivo = "nacimientos_defunciones.csv"):
+  RUTA = Path(__file__).parent / archivo
+  df = pd.read_csv(RUTA)
+  
+  return df
+
+#Filtro simple de filas con pandas
+datos = cargadatos()
+datos["Saldo"] = datos["Nacimientos"] - datos["Defunciones"]
+print(datos.head())
+
+#Filtro de filas con loc {loc: sirve para filtrar filas y columnas}
+filtro = datos["Saldo"] < 30000
+columnas = ["Año", 'Saldo']
+saldo_bajo = datos.loc[filtro, columnas]
+ordenados = datos.sort_values("Saldo", ascending=True)
+
+print("Nacimientos menores a 30000: \n", saldo_bajo)
+print("Nacimientos de datos ordenados por Saldo mas bajo: \n", ordenados.head())
+
+
+ordenados = datos.sort_values("Saldo", ascending=False)
+print("Nacimientos de datos ordenados por Saldo mas alto: \n", ordenados.head(5))
+
+filtro = datos["Saldo"].idxmin()
+anio_min = datos.loc[filtro] # type: ignore
+
+print(f"El año con menor saldo es: {anio_min['Año']} con un saldo de {anio_min['Saldo']:,.0f}")
+
+datos['Cambio_anual'] = datos['Saldo'].diff()
+
+#Definir condiciones para la columna nueva
+codiciones = [
+  datos['Cambio_anual'] > 0,
+  datos['Cambio_anual'] < 0,
+  datos['Cambio_anual'] == 0
+]
+
+#definir las etiquetas para cada condición
+etiquetas = [
+  "Crecimiento positivo",
+  "Decrecimiento",
+  "Crecimiento nulo"
+]
+datos['Indicador'] = np.select(codiciones, etiquetas, default="Sin datos")
+print(datos.head())
